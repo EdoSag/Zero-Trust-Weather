@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -19,6 +21,9 @@ import 'settings_page.dart';
 class WeatherHome extends ConsumerStatefulWidget {
   const WeatherHome({super.key});
 
+  /// How often the open screen is drawn again from the clock.
+  static const Duration redrawEvery = Duration(minutes: 1);
+
   @override
   ConsumerState<WeatherHome> createState() => _WeatherHomeState();
 }
@@ -26,17 +31,30 @@ class WeatherHome extends ConsumerStatefulWidget {
 class _WeatherHomeState extends ConsumerState<WeatherHome>
     with WidgetsBindingObserver {
   bool _refreshing = false;
+  Timer? _minute;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _startMinutes();
   }
 
   @override
   void dispose() {
+    _minute?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
+  }
+
+  /// Once a minute, with the app on screen, what is shown is drawn again
+  /// from the forecast already here, so an hour or a day that has passed
+  /// moves on. Nothing is asked of the source for it.
+  void _startMinutes() {
+    _minute?.cancel();
+    _minute = Timer.periodic(WeatherHome.redrawEvery, (_) {
+      if (mounted) ref.read(clockTickProvider.notifier).tick();
+    });
   }
 
   @override
@@ -45,7 +63,15 @@ class _WeatherHomeState extends ConsumerState<WeatherHome>
     // This is the only thing that asks without a tap, and it happens only
     // with the app on screen.
     if (state == AppLifecycleState.resumed) {
+      // Time went on while the app was away, so draw from the clock again
+      // first; a forecast that is still new asks for nothing below.
+      ref.read(clockTickProvider.notifier).tick();
+      _startMinutes();
       ref.read(weatherProvider.notifier).refreshIfStale();
+    } else if (state == AppLifecycleState.paused) {
+      // Out of sight: nothing to redraw, so no timer runs.
+      _minute?.cancel();
+      _minute = null;
     }
   }
 
@@ -237,6 +263,8 @@ class _Weather extends ConsumerWidget {
     final l = context.l10n;
     final theme = Theme.of(context);
     final units = ref.watch(unitsProvider);
+    // The clock does not say when it has moved; the minute count does.
+    ref.watch(clockTickProvider);
     final now = ref.watch(nowProvider)();
     final forecast = view.forecast;
     final current = forecast.nowAt(now);
