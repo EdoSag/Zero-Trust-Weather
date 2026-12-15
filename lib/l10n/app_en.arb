@@ -76,6 +76,18 @@
       }
     }
   },
+  "skyAndChance": "{sky} · {percent}",
+  "@skyAndChance": {
+    "description": "A day's sky and its chance of rain, on one line",
+    "placeholders": {
+      "sky": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
   "sectionHours": "Next 24 hours",
   "sectionDetails": "Today",
   "sectionDays": "Next days",

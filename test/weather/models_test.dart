@@ -39,14 +39,19 @@ void main() {
       expect(Place.fromJson(null), isNull);
       expect(Place.fromJson('x'), isNull);
       expect(Place.fromJson({'id': 'a', 'name': 'b'}), isNull);
-      expect(Place.fromJson({'id': 1, 'name': 'b', 'lat': 1, 'lon': 2}), isNull);
+      expect(
+        Place.fromJson({'id': 1, 'name': 'b', 'lat': 1, 'lon': 2}),
+        isNull,
+      );
     });
   });
 
   group('a forecast', () {
     test('kept and read back the same', () {
       final forecast = forecastAt(noon);
-      final back = Forecast.fromJson(jsonDecode(jsonEncode(forecast.toJson())))!;
+      final back = Forecast.fromJson(
+        jsonDecode(jsonEncode(forecast.toJson())),
+      )!;
       expect(back.fetchedAt, forecast.fetchedAt);
       expect(back.utcOffsetSeconds, israelOffset);
       expect(back.current.time, forecast.current.time);
@@ -187,10 +192,7 @@ void main() {
     test('anything unreadable is the default for that part', () {
       expect(Units.decode(null), const Units());
       expect(Units.decode(''), const Units());
-      expect(
-        Units.decode('kelvin,mph'),
-        const Units(wind: WindUnit.mph),
-      );
+      expect(Units.decode('kelvin,mph'), const Units(wind: WindUnit.mph));
     });
   });
 }

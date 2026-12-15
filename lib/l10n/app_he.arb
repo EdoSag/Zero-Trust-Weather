@@ -21,6 +21,7 @@
   "nowGone": "בתחזית שנשמרה בטלפון אין שעה שמתאימה לעכשיו. אפשר לרענן כשיש חיבור.",
   "feelsLike": "מרגיש כמו {temperature}",
   "highLow": "מקסימום {high} · מינימום {low}",
+  "skyAndChance": "{sky} · {percent}",
   "sectionHours": "24 השעות הקרובות",
   "sectionDetails": "היום",
   "sectionDays": "הימים הקרובים",

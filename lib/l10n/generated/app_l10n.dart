@@ -223,6 +223,12 @@ abstract class AppL10n {
   /// **'High {high} · Low {low}'**
   String highLow(String high, String low);
 
+  /// A day's sky and its chance of rain, on one line
+  ///
+  /// In en, this message translates to:
+  /// **'{sky} · {percent}'**
+  String skyAndChance(String sky, String percent);
+
   /// No description provided for @sectionHours.
   ///
   /// In en, this message translates to:

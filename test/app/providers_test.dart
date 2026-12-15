@@ -142,7 +142,10 @@ void main() {
       final clock = Clock();
       final old = forecastAt(noon.subtract(const Duration(hours: 3)));
       final source = FakeSource(clock)..failure = unreachable;
-      final container = start(source, storeWith([telAviv], kept: {telAviv: old}));
+      final container = start(
+        source,
+        storeWith([telAviv], kept: {telAviv: old}),
+      );
       final weather = await settled(container);
       expect(source.asked, hasLength(1));
       expect(weather.value!.failure, unreachable);
@@ -208,19 +211,22 @@ void main() {
       });
     });
 
-    test('removing a place drops its kept forecast, and shows the next', () async {
-      final source = FakeSource(Clock());
-      final prefs = storeWith([telAviv, tiberias]);
-      final container = start(source, prefs);
-      await settled(container);
-      expect(prefs.values[ForecastCache.keyOf(telAviv.id)], isNotEmpty);
+    test(
+      'removing a place drops its kept forecast, and shows the next',
+      () async {
+        final source = FakeSource(Clock());
+        final prefs = storeWith([telAviv, tiberias]);
+        final container = start(source, prefs);
+        await settled(container);
+        expect(prefs.values[ForecastCache.keyOf(telAviv.id)], isNotEmpty);
 
-      await container.read(placesProvider.notifier).remove(telAviv.id);
-      final weather = await settled(container);
-      expect(prefs.values[ForecastCache.keyOf(telAviv.id)], isEmpty);
-      expect(weather.value!.place, tiberias);
-      expect(container.read(placesProvider).value!.places, [tiberias]);
-    });
+        await container.read(placesProvider.notifier).remove(telAviv.id);
+        final weather = await settled(container);
+        expect(prefs.values[ForecastCache.keyOf(telAviv.id)], isEmpty);
+        expect(weather.value!.place, tiberias);
+        expect(container.read(placesProvider).value!.places, [tiberias]);
+      },
+    );
 
     test('removing the last place leaves nothing to ask about', () async {
       final source = FakeSource(Clock());

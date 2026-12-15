@@ -91,7 +91,9 @@ String forecastBody({
     local.minute - local.minute % 15,
   );
   final midnight = DateTime.utc(local.year, local.month, local.day);
-  final hours = [for (var i = 0; i < 168; i++) midnight.add(Duration(hours: i))];
+  final hours = [
+    for (var i = 0; i < 168; i++) midnight.add(Duration(hours: i)),
+  ];
   final days = [for (var i = 0; i < 7; i++) midnight.add(Duration(days: i))];
   return jsonEncode({
     'latitude': 32.0625,
@@ -121,7 +123,9 @@ String forecastBody({
       'temperature_2m': [for (final h in hours) 13.1 + h.hour * 0.5],
       'relative_humidity_2m': [for (final h in hours) 50 + h.hour],
       'apparent_temperature': [for (final h in hours) 12.0 + h.hour * 0.5],
-      'precipitation_probability': [for (final h in hours) h.hour == 15 ? 60 : 0],
+      'precipitation_probability': [
+        for (final h in hours) h.hour == 15 ? 60 : 0,
+      ],
       'precipitation': [for (final h in hours) h.hour == 15 ? 1.2 : 0.0],
       'weather_code': [for (final h in hours) h.hour == 15 ? 61 : 3],
       'wind_speed_10m': [for (final _ in hours) 12.0],

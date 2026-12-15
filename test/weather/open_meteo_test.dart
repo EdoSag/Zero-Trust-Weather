@@ -23,9 +23,8 @@ const searchBody = '''
  "not a place"
 ],"generationtime_ms":0.6}''';
 
-Matcher failsAs(WeatherFailureKind kind) => throwsA(
-  isA<WeatherFailure>().having((f) => f.kind, 'kind', kind),
-);
+Matcher failsAs(WeatherFailureKind kind) =>
+    throwsA(isA<WeatherFailure>().having((f) => f.kind, 'kind', kind));
 
 void main() {
   group('what a request carries', () {
@@ -105,10 +104,7 @@ void main() {
         expect(request.body, isEmpty);
       }
       expect(requests[0].url, OpenMeteoSource.forecastUri(telAviv));
-      expect(
-        requests[1].url,
-        OpenMeteoSource.searchUri('Tel', language: 'en'),
-      );
+      expect(requests[1].url, OpenMeteoSource.searchUri('Tel', language: 'en'));
     });
 
     test('one letter is not sent at all', () async {
@@ -220,10 +216,7 @@ void main() {
     });
 
     test('nothing found comes without "results"', () {
-      expect(
-        OpenMeteoSource.parseSearch('{"generationtime_ms":0.3}'),
-        isEmpty,
-      );
+      expect(OpenMeteoSource.parseSearch('{"generationtime_ms":0.3}'), isEmpty);
     });
 
     test('a broken answer is a bad answer', () {
@@ -261,10 +254,7 @@ void main() {
       final source = OpenMeteoSource(
         MockClient((_) => throw http.ClientException('Failed host lookup')),
       );
-      expect(
-        source.forecast(telAviv),
-        failsAs(WeatherFailureKind.unreachable),
-      );
+      expect(source.forecast(telAviv), failsAs(WeatherFailureKind.unreachable));
       expect(
         source.search('Tel', language: 'en'),
         failsAs(WeatherFailureKind.unreachable),

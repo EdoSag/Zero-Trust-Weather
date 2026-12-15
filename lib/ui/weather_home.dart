@@ -646,7 +646,8 @@ class _Detail extends StatelessWidget {
   }
 }
 
-/// One day: its name, the sky, the chance of rain and the low and high.
+/// One day: its name, the sky with the chance of rain, and the high and
+/// the low.
 class _DayRow extends StatelessWidget {
   const _DayRow({required this.day, required this.index, required this.units});
 
@@ -658,12 +659,15 @@ class _DayRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final theme = Theme.of(context);
+    final dim = theme.colorScheme.onSurfaceVariant;
     final sky = skyText(l, day.code);
     final name = switch (index) {
       0 => l.today,
       1 => l.tomorrow,
       _ => weekdayText(context, day.date),
     };
+    final high = temperatureText(day.high, units);
+    final low = temperatureText(day.low, units);
     return MergeSemantics(
       child: Padding(
         key: Key('day-$index'),
@@ -671,43 +675,61 @@ class _DayRow extends StatelessWidget {
         child: Row(
           children: [
             Expanded(
+              flex: 3,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(name, style: theme.textTheme.bodyLarge),
                   Text(
-                    sky,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
+                    // Only when rain or snow is at all likely.
+                    (day.precipitationChance ?? 0) >= 10
+                        ? l.skyAndChance(
+                            sky,
+                            percentText(day.precipitationChance),
+                          )
+                        : sky,
+                    key: Key('day-$index-sky'),
+                    style: theme.textTheme.bodySmall?.copyWith(color: dim),
                   ),
                 ],
               ),
             ),
             const SizedBox(width: ZtSpacing.sm),
-            if ((day.precipitationChance ?? 0) >= 10) ...[
-              Text(
-                percentText(day.precipitationChance),
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-              const SizedBox(width: ZtSpacing.sm),
-            ],
             ExcludeSemantics(
               child: Icon(
                 WeatherKind.fromCode(day.code).icon(),
                 color: theme.colorScheme.secondary,
               ),
             ),
-            const SizedBox(width: ZtSpacing.md),
-            Text(
-              l.highLow(
-                temperatureText(day.high, units),
-                temperatureText(day.low, units),
+            const SizedBox(width: ZtSpacing.sm),
+            // The high, then the low. Side by side where there is room,
+            // one above the other on a narrow screen with large text.
+            Flexible(
+              flex: 2,
+              child: Semantics(
+                label: l.highLow(high, low),
+                child: ExcludeSemantics(
+                  child: Wrap(
+                    alignment: WrapAlignment.end,
+                    spacing: ZtSpacing.sm,
+                    children: [
+                      Text(
+                        high,
+                        key: Key('day-$index-high'),
+                        style: theme.textTheme.titleSmall,
+                      ),
+                      Text(
+                        low,
+                        key: Key('day-$index-low'),
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          color: dim,
+                          fontWeight: FontWeight.normal,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
-              key: Key('day-$index-temperatures'),
-              style: theme.textTheme.bodyMedium,
             ),
           ],
         ),

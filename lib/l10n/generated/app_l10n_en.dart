@@ -92,6 +92,11 @@ class AppL10nEn extends AppL10n {
   }
 
   @override
+  String skyAndChance(String sky, String percent) {
+    return '$sky · $percent';
+  }
+
+  @override
   String get sectionHours => 'Next 24 hours';
 
   @override
