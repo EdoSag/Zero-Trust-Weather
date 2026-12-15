@@ -1,0 +1,260 @@
+{
+  "@@locale": "en",
+  "appTitle": "ZT Weather",
+  "settingsTooltip": "Settings",
+  "placesTooltip": "Places",
+  "refreshTooltip": "Refresh",
+  "welcomeTitle": "Weather without your location",
+  "welcomeBody": "ZT Weather never asks where you are. Pick a town by name and it shows the forecast for it.",
+  "welcomeSends": "Only the place you pick, rounded to about a kilometre, goes to the weather service. No account, no ads, and nothing runs in the background.",
+  "addPlace": "Add a place",
+  "loading": "Getting the forecast…",
+  "failedUnreachable": "Couldn't reach the weather service. Check the connection and try again.",
+  "failedBusy": "The weather service is taking no more requests from this network for now. Try again in a while.",
+  "failedBadAnswer": "The weather service sent an answer ZT Weather couldn't read. Try again later.",
+  "tryAgain": "Try again",
+  "keptUnreachable": "No connection to the weather service. This forecast is from {when}.",
+  "@keptUnreachable": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "keptBusy": "The weather service is taking no more requests for now. This forecast is from {when}.",
+  "@keptBusy": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "keptBadAnswer": "Couldn't read the newest forecast. This one is from {when}.",
+  "@keptBadAnswer": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "updatedAt": "Updated {when}",
+  "@updatedAt": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "dayAndTime": "{day}, {time}",
+  "@dayAndTime": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "nowGone": "The forecast kept on this phone has no hour for right now. Refresh when you have a connection.",
+  "feelsLike": "Feels like {temperature}",
+  "@feelsLike": {
+    "placeholders": {
+      "temperature": {
+        "type": "String"
+      }
+    }
+  },
+  "highLow": "High {high} · Low {low}",
+  "@highLow": {
+    "placeholders": {
+      "high": {
+        "type": "String"
+      },
+      "low": {
+        "type": "String"
+      }
+    }
+  },
+  "skyAndChance": "{sky} · {percent}",
+  "@skyAndChance": {
+    "description": "A day's sky and its chance of rain, on one line",
+    "placeholders": {
+      "sky": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "sectionHours": "Next 24 hours",
+  "sectionDetails": "Today",
+  "sectionDays": "Next days",
+  "today": "Today",
+  "tomorrow": "Tomorrow",
+  "now": "Now",
+  "wind": "Wind",
+  "gusts": "Gusts up to {speed}",
+  "@gusts": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "humidity": "Humidity",
+  "precipitation": "Rain and snow",
+  "chanceOf": "{percent} chance",
+  "@chanceOf": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "uvIndex": "UV index",
+  "sunrise": "Sunrise",
+  "sunset": "Sunset",
+  "valueWithUnit": "{value} {unit}",
+  "@valueWithUnit": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "unitKmh": "km/h",
+  "unitMs": "m/s",
+  "unitMph": "mph",
+  "unitKnots": "kn",
+  "unitMm": "mm",
+  "unitInch": "in",
+  "windFromN": "From the north",
+  "windFromNE": "From the north-east",
+  "windFromE": "From the east",
+  "windFromSE": "From the south-east",
+  "windFromS": "From the south",
+  "windFromSW": "From the south-west",
+  "windFromW": "From the west",
+  "windFromNW": "From the north-west",
+  "dataBy": "Weather data by {source}",
+  "@dataBy": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "skyClear": "Clear sky",
+  "skyMainlyClear": "Mainly clear",
+  "skyPartlyCloudy": "Partly cloudy",
+  "skyOvercast": "Overcast",
+  "skyFog": "Fog",
+  "skyRimeFog": "Freezing fog",
+  "skyDrizzleLight": "Light drizzle",
+  "skyDrizzle": "Drizzle",
+  "skyDrizzleDense": "Heavy drizzle",
+  "skyFreezingDrizzleLight": "Light freezing drizzle",
+  "skyFreezingDrizzleDense": "Heavy freezing drizzle",
+  "skyRainLight": "Light rain",
+  "skyRain": "Rain",
+  "skyRainHeavy": "Heavy rain",
+  "skyFreezingRainLight": "Light freezing rain",
+  "skyFreezingRainHeavy": "Heavy freezing rain",
+  "skySnowLight": "Light snow",
+  "skySnow": "Snow",
+  "skySnowHeavy": "Heavy snow",
+  "skySnowGrains": "Snow grains",
+  "skyShowersLight": "Light showers",
+  "skyShowers": "Showers",
+  "skyShowersViolent": "Violent showers",
+  "skySnowShowersLight": "Light snow showers",
+  "skySnowShowersHeavy": "Heavy snow showers",
+  "skyThunderstorm": "Thunderstorm",
+  "skyThunderstormHail": "Thunderstorm with hail",
+  "skyThunderstormHeavyHail": "Thunderstorm with heavy hail",
+  "skyUnknown": "No description",
+  "placesTitle": "Places",
+  "searchHint": "Search for a town",
+  "searchClear": "Clear the search",
+  "searchNote": "What you type goes to the weather service, to find the place. Your location is never used.",
+  "searchMin": "Type at least two letters.",
+  "searchNone": "No place by that name.",
+  "searchResults": "Search results",
+  "yourPlaces": "Your places",
+  "noPlaces": "No places yet. Search for a town to add it.",
+  "removePlace": "Remove {name}",
+  "@removePlace": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placeRemoved": "{name} was removed",
+  "@placeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "Undo",
+  "placeShown": "On the home screen",
+  "unitTemperature": "Temperature",
+  "unitWind": "Wind speed",
+  "unitPrecipitation": "Rain and snow",
+  "celsius": "Celsius (°C)",
+  "fahrenheit": "Fahrenheit (°F)",
+  "windKmh": "Kilometres per hour",
+  "windMs": "Metres per second",
+  "windMph": "Miles per hour",
+  "windKnots": "Knots",
+  "precipitationMm": "Millimetres",
+  "precipitationInch": "Inches",
+  "whatSends": "What ZT Weather sends",
+  "whatSendsHint": "Everything that leaves this phone, and what stays on it",
+  "sendsIntro": "ZT Weather has no account, shows no ads and never asks for your location. It uses the internet only while it is open, and only for what is listed here.",
+  "sendsForecastTitle": "The forecast",
+  "sendsForecast": "When you open the app or refresh, it asks {source} for the forecast of the place on screen. The request carries that place, rounded to about a kilometre, and nothing about you or this phone. Your units are not sent either: every request asks for the same thing. A forecast less than 30 minutes old is not asked for again.",
+  "@sendsForecast": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "sendsSearchTitle": "The place search",
+  "sendsSearch": "While you search for a place, the letters you typed and the language of the app go to {source}, which answers with the places that match.",
+  "@sendsSearch": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "sendsAddressTitle": "Your internet address",
+  "sendsAddress": "Like every server, {source} sees the internet address a request comes from, and that can show roughly where your connection is. {source} says it deletes its logs after 90 days and shares them with no one. A VPN hides the address, if you use one.",
+  "@sendsAddress": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "sendsStaysTitle": "What stays on this phone",
+  "sendsStays": "Your list of places, your units and the last forecast of each place. They are kept in the protected storage of this phone, and the app sends them nowhere.",
+  "sendsUpdates": "Apart from the weather: when Settings is opened, the app asks GitHub whether a newer version of ZT Weather is out. \"Check for updates\" in Settings switches that off.",
+  "sendsCredit": "Weather data by {source}, under the CC BY 4.0 licence. The place search uses GeoNames.",
+  "@sendsCredit": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  }
+}
