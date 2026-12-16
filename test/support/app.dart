@@ -247,7 +247,7 @@ Widget testApp(
     ),
     ztAppConfigProvider.overrideWithValue(weatherAppConfig),
     accountServiceProvider.overrideWithValue(
-      AccountService(const NoAccountBackend()),
+      AccountService(const ZtNoAccountBackend()),
     ),
   ],
   child: MaterialApp(
