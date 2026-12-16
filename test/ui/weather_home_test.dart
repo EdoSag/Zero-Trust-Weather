@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zerotrust_weather/ui/format.dart';
 import 'package:zerotrust_weather/ui/places_page.dart';
+import 'package:zerotrust_weather/ui/weather_home.dart';
 import 'package:zerotrust_weather/weather/weather_source.dart';
 
 import '../support/app.dart';
@@ -241,6 +242,61 @@ void main() {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pumpAndSettle();
     expect(source.asked, hasLength(2));
+  });
+
+  testWidgets(
+    'left open, the screen moves on with the clock and asks nothing',
+    (tester) async {
+      window(tester, const Size(412, 3000));
+      final clock = Clock();
+      final source = FakeSource(clock);
+      await tester.pumpWidget(testApp(source, prefs: storeWith([telAviv])));
+      await tester.pumpAndSettle();
+      expect(textOf(tester, 'now-temperature'), ltr('18°'));
+      expect(
+        find.descendant(of: key('hour-1'), matching: find.text(ltr('1:00 PM'))),
+        findsOneWidget,
+      );
+
+      // 80 minutes on it is 13:40: the hours start an hour later, and "now"
+      // is the forecast's own 13:00, 13.1 + 13 × 0.5 = 19.6°.
+      clock.pass(const Duration(minutes: 80));
+      await tester.pump(WeatherHome.redrawEvery);
+      expect(tester.takeException(), isNull);
+      expect(
+        find.descendant(of: key('hour-1'), matching: find.text(ltr('2:00 PM'))),
+        findsOneWidget,
+      );
+      expect(textOf(tester, 'now-temperature'), ltr('20°'));
+      // Drawn again from what the phone holds; the source heard nothing.
+      expect(source.asked, hasLength(1));
+    },
+  );
+
+  testWidgets('coming back with a new forecast still moves on with the clock', (
+    tester,
+  ) async {
+    window(tester, const Size(412, 3000));
+    // 12:50 in Israel.
+    final clock = Clock(noon.add(const Duration(minutes: 30)));
+    final source = FakeSource(clock);
+    await tester.pumpWidget(testApp(source, prefs: storeWith([telAviv])));
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(of: key('hour-1'), matching: find.text(ltr('1:00 PM'))),
+      findsOneWidget,
+    );
+
+    // Away for 15 minutes, across 13:00. The forecast is still new.
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    clock.pass(const Duration(minutes: 15));
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+    expect(source.asked, hasLength(1));
+    expect(
+      find.descendant(of: key('hour-1'), matching: find.text(ltr('2:00 PM'))),
+      findsOneWidget,
+    );
   });
 
   for (final brightness in Brightness.values) {

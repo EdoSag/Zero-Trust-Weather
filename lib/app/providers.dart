@@ -14,6 +14,20 @@ import '../weather/weather_source.dart';
 /// The moment it is now. Tests give their own.
 final nowProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 
+/// Counts the minutes the home screen has stood open. The clock itself
+/// tells nobody that time has passed, so what is drawn from it (the "now",
+/// the coming hours, "updated 5 minutes ago") watches this and is drawn
+/// again each minute. It only redraws what the phone already holds; it
+/// never asks the source for anything.
+final clockTickProvider = NotifierProvider<ClockTick, int>(ClockTick.new);
+
+class ClockTick extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void tick() => state++;
+}
+
 /// The app's one connection to the outside. A plain client: no cookies, no
 /// ids, and the stock Dart user agent that says nothing about the phone.
 final httpClientProvider = Provider<http.Client>((ref) {
