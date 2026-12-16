@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
 
 import '../app/providers.dart';
@@ -24,60 +23,83 @@ class WeatherSettingsPage extends ConsumerWidget {
       accountOptional: true,
       version: appVersion,
       onSignedOut: () => Navigator.of(context).popUntil((r) => r.isFirst),
-      onOpenUrl: (url) => launchUrl(url, mode: LaunchMode.externalApplication),
       privacyPolicyUrl: Uri.parse('https://zerotrust.bz/privacy'),
       termsUrl: Uri.parse('https://zerotrust.bz/terms'),
       supportUrl: Uri.parse('https://zerotrust.bz/support'),
-      appSection: [
-        _UnitTile<TemperatureUnit>(
-          id: 'temperature',
-          icon: Icons.thermostat,
-          title: l.unitTemperature,
-          value: units.temperature,
-          names: {
-            TemperatureUnit.celsius: l.celsius,
-            TemperatureUnit.fahrenheit: l.fahrenheit,
-          },
-          onPicked: (v) => set(units.copyWith(temperature: v)),
-        ),
-        _UnitTile<WindUnit>(
-          id: 'wind',
-          icon: Icons.air,
-          title: l.unitWind,
-          value: units.wind,
-          names: {
-            WindUnit.kmh: l.windKmh,
-            WindUnit.ms: l.windMs,
-            WindUnit.mph: l.windMph,
-            WindUnit.knots: l.windKnots,
-          },
-          onPicked: (v) => set(units.copyWith(wind: v)),
-        ),
-        _UnitTile<PrecipitationUnit>(
-          id: 'precipitation',
-          icon: Icons.umbrella_outlined,
-          title: l.unitPrecipitation,
-          value: units.precipitation,
-          names: {
-            PrecipitationUnit.mm: l.precipitationMm,
-            PrecipitationUnit.inch: l.precipitationInch,
-          },
-          onPicked: (v) => set(units.copyWith(precipitation: v)),
-        ),
-        ListTile(
-          key: const Key('settings-sends'),
-          leading: const Icon(Icons.fact_check_outlined),
-          title: Text(l.whatSends),
-          subtitle: Text(l.whatSendsHint),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () => Navigator.of(
-            context,
-          ).push<void>(MaterialPageRoute(builder: (_) => const SendsPage())),
+      // Weather's own rows, on the settings home under its name.
+      groups: [
+        ZtSettingsGroup(
+          id: 'weather',
+          icon: Icons.wb_sunny_outlined,
+          title: ref.watch(ztAppConfigProvider).displayName,
+          inline: true,
+          rows: [
+            _unitRow(
+              _UnitTile<TemperatureUnit>(
+                id: 'temperature',
+                icon: Icons.thermostat,
+                title: l.unitTemperature,
+                value: units.temperature,
+                names: {
+                  TemperatureUnit.celsius: l.celsius,
+                  TemperatureUnit.fahrenheit: l.fahrenheit,
+                },
+                onPicked: (v) => set(units.copyWith(temperature: v)),
+              ),
+            ),
+            _unitRow(
+              _UnitTile<WindUnit>(
+                id: 'wind',
+                icon: Icons.air,
+                title: l.unitWind,
+                value: units.wind,
+                names: {
+                  WindUnit.kmh: l.windKmh,
+                  WindUnit.ms: l.windMs,
+                  WindUnit.mph: l.windMph,
+                  WindUnit.knots: l.windKnots,
+                },
+                onPicked: (v) => set(units.copyWith(wind: v)),
+              ),
+            ),
+            _unitRow(
+              _UnitTile<PrecipitationUnit>(
+                id: 'precipitation',
+                icon: Icons.umbrella_outlined,
+                title: l.unitPrecipitation,
+                value: units.precipitation,
+                names: {
+                  PrecipitationUnit.mm: l.precipitationMm,
+                  PrecipitationUnit.inch: l.precipitationInch,
+                },
+                onPicked: (v) => set(units.copyWith(precipitation: v)),
+              ),
+            ),
+            ZtSettingsRow.tile(
+              ListTile(
+                key: const Key('settings-sends'),
+                leading: const Icon(Icons.fact_check_outlined),
+                title: Text(l.whatSends),
+                subtitle: Text(l.whatSendsHint),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.of(context).push<void>(
+                  MaterialPageRoute(builder: (_) => const SendsPage()),
+                ),
+              ),
+            ),
+          ],
         ),
       ],
     );
   }
 }
+
+/// A unit as a setting that search finds by its name.
+ZtSettingsRow _unitRow<T extends Enum>(_UnitTile<T> tile) => ZtSettingsRow(
+  title: tile.title,
+  subtitle: tile.names[tile.value],
+  child: tile,
+);
 
 /// One unit: its name and the choice in force. A tap opens the choices.
 class _UnitTile<T extends Enum> extends StatelessWidget {

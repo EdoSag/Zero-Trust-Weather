@@ -23,23 +23,3 @@ const ZtAppConfig weatherAppConfig = ZtAppConfig(
   // Nothing to lock: a list of towns and their forecast.
   autoLockAfter: null,
 );
-
-/// Weather has no account: the places you pick stay on this device. The
-/// shared settings screen then shows only what needs no account (language,
-/// theme, the app's own rows, About), as in ZT Doctor.
-class NoAccountBackend implements AccountBackend {
-  const NoAccountBackend();
-
-  @override
-  String? get currentUserId => null;
-
-  @override
-  String? get currentEmail => null;
-
-  @override
-  Future<void> signOut() async {}
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) =>
-      throw StateError('ZT Weather has no account');
-}
