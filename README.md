@@ -112,4 +112,7 @@ release, which needs the repository's `ANDROID_KEYSTORE_BASE64` and
 (there must be none) and its permissions against a fixed list: the internet,
 and nothing else.
 
+The launcher icons are drawn from the suite's brand mark with
+`flutter test tool/launcher_icon_test.dart`.
+
 Work happens on the `Dev` branch. Licensed under the AGPL-3.0.
