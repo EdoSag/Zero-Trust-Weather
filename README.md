@@ -10,7 +10,10 @@ background. This one can't: it has no location permission at all. You search
 for a town by name, pick it, and get its weather now, the next 24 hours and
 the next 7 days. English and Hebrew, Android 9 and later.
 
-Nothing is released yet. This is the first version, for review.
+Get the latest signed APK from this repository's
+[Releases](https://github.com/EdoSag/Zero-Trust-Weather/releases/latest).
+Every Zero-Trust app is signed with the same key, and Android only installs
+an update signed with it.
 
 ## What it shows
 
