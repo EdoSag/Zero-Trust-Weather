@@ -1,0 +1,79 @@
+# Builds a signed release APK on every push to main and publishes it as a
+# GitHub Release, so the app can be downloaded and installed without Google
+# Play. Pull requests get the same build as a downloadable artifact (no
+# release), signed with a throwaway key, never the release keystore.
+#
+# The steps live in Zero-Trust-Core (.github/workflows/android-apk.yml),
+# shared by every app; see its header for what each run does.
+#
+# Its own steps: the permission allow-list on the APK (after-apk) and the
+# tracker check. No Google Play bundle.
+#
+# One-time setup (Settings > Secrets and variables > Actions > New secret):
+#   ANDROID_KEYSTORE_BASE64   the release keystore, base64 encoded
+#   ANDROID_KEYSTORE_PASSWORD its password (store and key use the same one)
+# Every build must be signed with the same keystore, or Android refuses to
+# install an update over the previous version.
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Read-only by default. Only the shared workflow's publish job writes.
+permissions:
+  contents: read
+
+concurrency:
+  group: apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    # Pinned to a Core commit like the packages: this workflow handles the
+    # signing key, so a moving branch must not be able to change it.
+    uses: EdoSag/Zero-Trust-Core/.github/workflows/android-apk.yml@861c0fe66333a93ebf9b5fa95b2ec6e439f2143e # v1.5.0
+    permissions:
+      contents: write
+    with:
+      core-ref: 861c0fe66333a93ebf9b5fa95b2ec6e439f2143e # same commit as above
+      app-slug: zero-trust-weather
+      app-title: Zero-Trust Weather
+      # No account and no release checks: Weather is not a suite app with
+      # sync. 64-bit ARM only: the phones this app supports (Android 9 and
+      # later) are 64-bit. ZT_BUILD puts the build number into the app.
+      apk-args: --target-platform android-arm64 --dart-define=ZT_BUILD="$BUILD"
+      play-bundle: false
+      tracker-check: true
+      after-apk: |
+        ls -lh "$APK"
+        # Which key signed the APK, for the build log. Every Zero-Trust app
+        # carries the same certificate (the fingerprint on the website's
+        # install page); a pull request build shows its throwaway key here.
+        APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+        "$APKSIGNER" verify --print-certs "$APK" | grep "certificate SHA-256 digest"
+        # A weather app that says it never uses your location must not be
+        # able to. Every permission in the APK has to be on this list; a
+        # library that brings in a new one (a location permission above
+        # all) fails the build until it is looked at and either removed
+        # or added here with its reason.
+        #   INTERNET: the forecast, the place search and the suite's
+        #     update check
+        #   DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: AndroidX's own guard
+        AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
+        "$AAPT" dump permissions "$APK" | tee permissions.txt
+        ALLOWED="android.permission.INTERNET
+        dev.sagron.zerotrustweather.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        EXTRA=$(sed -nE "s/^uses-permission: name='([^']+)'.*/\1/p" permissions.txt \
+          | grep -vxF -f <(printf '%s\n' "$ALLOWED" | sed 's/^ *//') || true)
+        if [ -n "$EXTRA" ]; then
+          echo "::error::The APK asks for permissions that are not on the list: $(echo $EXTRA)"
+          exit 1
+        fi
+      publish: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    secrets:
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ENV_FILE: ${{ secrets.ENV_FILE }}

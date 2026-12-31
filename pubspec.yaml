@@ -1,0 +1,51 @@
+name: zerotrust_weather
+description: "Zero-Trust Weather: the forecast for the places you pick, with no location tracking and no account."
+publish_to: none
+version: 0.1.1+2
+
+environment:
+  sdk: ^3.10.7
+  flutter: ">=3.38.6"
+
+# The core's local store wants the encrypted SQLite build. Weather keeps no
+# such store (it has no account), but the setting has to match the other
+# apps for the day it gets one (see Zero-Trust-Core README, "Sync").
+hooks:
+  user_defines:
+    sqlite3:
+      source: sqlite3mc
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  # Shared settings screen, languages and look of every Zero-Trust app,
+  # pinned to the commit of a release tag.
+  # Never add cryptography_flutter: it breaks the core's key derivation.
+  zero_trust_core:
+    git:
+      url: https://github.com/EdoSag/Zero-Trust-Core.git
+      path: packages/zero_trust_core
+      ref: 53597a6f53a449e4e6d877410ae1b3071868a85b  # v1.4.0
+  flutter_riverpod: ^3.5.0
+  intl: any
+  url_launcher: ^6.3.1
+  # The only way out of the app: the forecast and the place search.
+  http: ^1.2.0
+
+dev_dependencies:
+  # The suite's "no tracker code in our own app" check, run on the built APK,
+  # pinned to the same release commit as the core.
+  zt_release_checks:
+    git:
+      url: https://github.com/EdoSag/Zero-Trust-Core.git
+      path: packages/zt_release_checks
+      ref: 53597a6f53a449e4e6d877410ae1b3071868a85b  # v1.4.0
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  generate: true
+  uses-material-design: true
